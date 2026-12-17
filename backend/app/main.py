@@ -25,7 +25,11 @@ MAX_VIDEO_SECONDS = int(os.getenv("AUTOCLIP_MAX_VIDEO_SECONDS", "21600"))
 app = FastAPI(title="AutoClip Studio API", version="2.0.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://frontend-ob8hgd3fh-ayans-projects-dbd6c12e.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
